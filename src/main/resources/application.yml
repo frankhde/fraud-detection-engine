@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fraud-detection-engine
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:fraud_db}
+    username: ${DB_USER:fraud_user}
+    password: ${DB_PASSWORD:fraud_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:c29tZS12ZXJ5LXNlY3VyZS1zZWNyZXQta2V5LWZvci1qd3Qtc2lnbmluZy1wdXJwb3Nlcy0yMDI0LWZyYXVkLXJpc2s=}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
